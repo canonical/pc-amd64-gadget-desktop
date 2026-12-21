@@ -9,18 +9,11 @@ volumes:
         size: 440
         update:
           edition: 1
-        # This mbr simply writes an error to the console, as this
-        # gadget supports gpt only
+        # Refusal stub: if the disk is booted via Legacy BIOS/CSM, it
+        # prints "Please boot in EFI mode." and halts. This gadget is
+        # UEFI-only and has no BIOS boot path.
         content:
           - image: mbr.img
-        # This one should be removed if we find a way to allow updates
-        # without keeping all partitions.
-      - name: BIOS Boot
-        type: 21686148-6449-6E6F-744E-656564454649
-        size: 1M
-        offset: 1M
-        update:
-          edition: 2
       - name: ubuntu-seed
         role: system-seed
         filesystem: vfat
@@ -31,10 +24,10 @@ volumes:
         # shared snaps + 649M of per-system snaps + EFI), so 5000M
         # holds a worst-case remodel that duplicates the full seed
         # (4.68 GiB) with slack; 7000M was sized before the content was
-        # measured. The build-time image carries only BIOS Boot +
-        # ubuntu-seed (ubuntu-boot/save/data are created on first boot
-        # and ubuntu-data is extended to fill the disk), so this
-        # declaration directly sets the minimum image size.
+        # measured. The build-time image carries only ubuntu-seed
+        # (ubuntu-boot/save/data are created on first boot and
+        # ubuntu-data is extended to fill the disk), so this declaration
+        # directly sets the minimum image size.
         size: 5000M
         update:
           edition: 3
